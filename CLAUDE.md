@@ -1,6 +1,6 @@
 # CLAUDE.md: Portfolio site for Yaniv Dornbush
 
-This file briefs Claude Code on Yaniv Dornbush's portfolio site. Greg Telakis builds the site; Yaniv owns the content and edits it himself after launch. Greg's own engineering rules (git workflow, code style, TypeScript strictness, SSR patterns, definition of done) apply as Greg defines them in his setup; this file covers what is specific to this project.
+This file briefs Claude Code on Yaniv Dornbush's portfolio site. Greg Telakis builds the site; Yaniv owns the content and edits it himself after launch. TypeScript and accessibility rules are in section 10. Greg's other engineering rules (code style, SSR patterns, definition of done) apply as Greg defines them in his setup; this file covers what is specific to this project.
 
 Private, client-sensitive notes (open questions for Yaniv, decisions still pending) live in `CLAUDE.local.md`, which is gitignored. Read it when present; never copy its contents into committed files.
 
@@ -112,3 +112,29 @@ Rules:
 - Published contact: `yanivdr@gmail.com` only, plus LinkedIn and Muck Rack. No phone number and no postal address anywhere on the site.
 - No tracking at launch: no analytics, no cookies, no third-party embeds. If simple visitor stats are wanted later, propose a cookieless option first.
 - Legal pages: a short privacy policy in Hebrew and English. Whether a German Impressum is required is TO BE CHECKED; do not publish any address until this is decided.
+
+## 10. Engineering rules
+
+### TypeScript
+
+- `strict: true` in `tsconfig.json`, plus `noUncheckedIndexedAccess`.
+- No `any`. Use `unknown` and narrow it. No `@ts-ignore`; if a suppression is truly unavoidable, use `@ts-expect-error` with a comment saying why.
+- Avoid non-null assertions (`!`). Handle the missing case instead.
+- Sanity document and query result types are generated from the schemas with Sanity TypeGen (part of the Sanity CLI). Never hand-write types that duplicate a schema.
+- Treat data from outside the code (CMS, URL params) as untrusted: check optional fields before rendering them.
+- UI strings are typed per locale (for example `Record<Locale, …>`), so a missing Hebrew or English string is a type error, not a blank on the page.
+- A change is not done until `tsc --noEmit` and the linter pass with zero errors.
+
+### Accessibility
+
+- Target WCAG 2.2 AA on both language versions.
+- Semantic HTML first: landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page, headings in order, each piece as an `article`, dates in `<time datetime>`. ARIA only where HTML has no equivalent.
+- Language and direction: `lang` and `dir` on `<html>`, and on any element whose language differs from the page. A Hebrew title on the English version gets `lang="he" dir="rtl"`. Use `<bdi>` or `dir="auto"` where Hebrew and Latin text mix, so screen readers pronounce it correctly and punctuation lands in the right place.
+- Language switch: a real link labelled in the target language ("English", "עברית") with matching `lang` and `hreflang` attributes.
+- Keyboard: everything works without a mouse, with a visible focus style and a skip link to the main content. The print-page viewer traps focus while open, closes on Escape and returns focus to the button that opened it.
+- Contrast: at least 4.5:1 for body text, 3:1 for large text and interface elements.
+- Images: meaningful `alt` text; decorative images use `alt=""`. A print-page scan is labelled with the piece's title, outlet and date, and always comes with a link to the full PDF or image.
+- Filters on the Work page use real buttons or checkboxes that expose their selected state, and announce the updated result count with a polite live region.
+- Links say where they go. Avoid opening new tabs; if one is needed, say so in the link text.
+- Respect `prefers-reduced-motion`. Text must stay usable when zoomed to 200%.
+- Before launch, test both versions with the keyboard alone and with VoiceOver in Hebrew and English. Any automated checker (for example axe) is a new dependency and goes through the dependency rule in section 8.

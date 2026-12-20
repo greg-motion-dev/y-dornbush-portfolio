@@ -34,5 +34,5 @@ pnpm-debug.log*
 # Claude Code local settings
 .claude/settings.local.json
 
-# Project brief (kept local, contains client notes)
-CLAUDE.md
+# Private project notes (client-sensitive)
+CLAUDE.local.md

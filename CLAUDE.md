@@ -1,0 +1,114 @@
+# CLAUDE.md: Portfolio site for Yaniv Dornbush
+
+This file briefs Claude Code on Yaniv Dornbush's portfolio site. Greg Telakis builds the site; Yaniv owns the content and edits it himself after launch. Greg's own engineering rules (git workflow, code style, TypeScript strictness, SSR patterns, definition of done) apply as Greg defines them in his setup; this file covers what is specific to this project.
+
+Private, client-sensitive notes (open questions for Yaniv, decisions still pending) live in `CLAUDE.local.md`, which is gitignored. Read it when present; never copy its contents into committed files.
+
+Stack: Next.js, TypeScript, Sanity as CMS, hosted on Vercel unless Greg decides otherwise.
+
+---
+
+## 1. Who Yaniv is
+
+- Freelance journalist and content writer, writing in Hebrew and English.
+- Writes mainly for Haaretz and TheMarker, including special supplements and sponsored content. Earlier roles at Walla! NEWS.
+- Eurovision specialist: media commentator on radio and TV, and writes about the contest.
+- Also writes studio interview scripts, podcast scripts and expert columns.
+- Location shown on the site: Berlin.
+- Native Hebrew, native-level English.
+
+## 2. Purpose of the site
+
+- A public portfolio that shows editors, outlets and commercial clients what Yaniv writes, by topic and by format, and makes it easy to contact him.
+- One of its goals is to help him win additional outlets and clients, so it must be public and indexed by search engines.
+- Not a blog. He adds published pieces as they come out; no posting schedule.
+
+**Do not copy from Greg's portfolio:** the noindex rule, the dark-only 3D visual identity, the discipline shapes and colours, the hero portrait-on-yellow. Yaniv needs a clean, calm editorial design where headlines and outlets do the work, with excellent Hebrew typography.
+
+## 3. Domains and languages
+
+- Two domains: `yanivdr.com` (English) and `dornbush.co.il` (Hebrew). Check that the `.co.il` registration is active before wiring DNS.
+- One site, two languages, not two sites. Content is entered once in Sanity.
+- `dornbush.co.il` lands on the Hebrew version; `yanivdr.com` lands on the English version; a visible language switch on every page.
+- Hebrew is right-to-left: use `dir="rtl"` and `lang="he"` on the Hebrew version, logical CSS properties (start/end, not left/right), and a typeface with proper Hebrew support. Mixed Hebrew and Latin text (outlet names, acronyms) must render correctly. Test with real Hebrew article titles before launch.
+- Never auto-translate article titles. A Hebrew piece keeps its Hebrew title on both versions; an optional English one-line summary can appear on the English version.
+- His English-language bylines are collected on Muck Rack: `https://muckrack.com/yaniv-dornbush/articles`. Link to it from the English version; whether to also import those pieces is TO BE DECIDED.
+
+## 4. CMS: Sanity
+
+Sanity fits this setup: Greg defines schemas in code, Yaniv edits in Sanity Studio with no code and no git, and the content is structured (every piece has the same fields). Keep the Studio minimal so Yaniv can add a piece in a few minutes without a manual. No extra plugins at launch.
+
+Considered and not chosen: Payload (good, but self-hosting adds maintenance), Contentful (costly and built for teams), Notion as CMS (loose structure), Markdown in the repo (every new piece would need a developer).
+
+## 5. Content model
+
+**Critical:** many pieces appeared in printed supplements and have no web page, and sponsored pieces are sometimes removed from the outlet's site over time. An external link alone is not enough. Every piece must support an uploaded PDF or image of the printed page, and the site must display it (for example a viewer or a downloadable PDF).
+
+`piece` (main document type):
+- `title` (required, original language, as published)
+- `outlet` (required, reference: Haaretz, TheMarker, Walla, etc.)
+- `section` (optional: supplement or section name, as published)
+- `publishedAt` (required, date)
+- `language` (required: `he` or `en`)
+- `topics` (required, one or more references to `topic`)
+- `format` (required, reference to `format`)
+- `summary` (optional, one or two sentences written by Yaniv; English summary optional for the English version)
+- `externalUrl` (optional)
+- `printFile` (optional: PDF or image of the printed page)
+- Validation: at least one of `externalUrl` or `printFile` must be filled.
+- `isSponsored` (boolean); how it is shown on the site is TO BE DECIDED.
+- `visibility`: `public` or `unlisted` (unlisted pieces stay out of listings and sitemap but keep their URL)
+- `featured` (boolean, for the home page)
+- `image` (optional)
+
+`topic` and `format` are editable lists in Sanity, so Yaniv can add or rename categories without a developer.
+
+`appearance` (media commentary, for Eurovision and other topics): `show`, `outlet`, `date`, `url`, `topic`. Link out to recordings; do not embed third-party players at launch.
+
+## 6. Categories
+
+Proposed from the range of Yaniv's published work. Final list to be confirmed by Yaniv.
+
+**Topics:**
+1. Health and medicine
+2. Real estate, architecture and urban renewal
+3. Finance, investment and insurance
+4. Law
+5. Technology and hi-tech
+6. Energy and infrastructure
+7. Eurovision and culture
+
+**Formats:**
+1. Journalistic features
+2. Sponsored content
+3. Expert columns
+4. Studio scripts (video)
+5. Podcast scripts
+6. Media commentary (radio and TV appearances)
+
+Rules:
+- Topic is the main filter on the Work page; format is a second filter.
+- Do not publish an empty category page. A topic or format with fewer than three pieces at launch stays out of the filters until it grows.
+- Eurovision may get its own featured section (pieces plus media appearances); TO BE DECIDED. Otherwise it is a normal topic.
+
+## 7. Sections
+
+- **Home:** name, one line on what he does, a few featured pieces, links to Work and Contact.
+- **Work:** all public pieces, newest first, filterable by topic and format. Each card: title, outlet, date, topic, format, and a link out or a view of the printed page.
+- **Eurovision:** featured section, if confirmed.
+- **About:** short bio, outlets, languages, location. TO BE PROVIDED.
+- **Contact:** email as a `mailto:` link, LinkedIn (`https://www.linkedin.com/in/yanivdornbush`), Muck Rack. No contact form at launch.
+
+## 8. Content rules
+
+- Never invent pieces, outlets, dates, clients, quotes or outcomes. If data is missing, use "TO BE PROVIDED" and list the missing fields.
+- Only published work appears on the site. No in-progress assignments, deadlines or client correspondence.
+- All copy lives in Sanity or in typed constants for UI strings, one source of truth.
+- Plan before code, small reviewable diffs, ask rather than assume, no new dependencies without saying what, why and the bundle impact.
+- Greg runs git himself: do not commit or push unless he asks for that specific commit or push.
+
+## 9. Privacy
+
+- Published contact: `yanivdr@gmail.com` only, plus LinkedIn and Muck Rack. No phone number and no postal address anywhere on the site.
+- No tracking at launch: no analytics, no cookies, no third-party embeds. If simple visitor stats are wanted later, propose a cookieless option first.
+- Legal pages: a short privacy policy in Hebrew and English. Whether a German Impressum is required is TO BE CHECKED; do not publish any address until this is decided.

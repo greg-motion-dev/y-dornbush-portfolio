@@ -52,7 +52,8 @@ Considered and not chosen: Payload (good, but self-hosting adds maintenance), Co
 - `language` (required: `he` or `en`)
 - `topics` (required, one or more references to `topic`)
 - `format` (required, reference to `format`)
-- `summary` (optional, one or two sentences written by Yaniv; English summary optional for the English version)
+- `slug` (required, Latin; see section 11)
+- `summaryHe`, `summaryEn` (optional, one or two sentences written by Yaniv, each shown on its own language version)
 - `externalUrl` (optional)
 - `printFile` (optional: PDF or image of the printed page)
 - Validation: at least one of `externalUrl` or `printFile` must be filled.
@@ -67,7 +68,7 @@ Considered and not chosen: Payload (good, but self-hosting adds maintenance), Co
 
 ## 6. Categories
 
-Proposed from the range of Yaniv's published work. Final list to be confirmed by Yaniv.
+Confirmed by Yaniv (2026-12-25), with Hebrew names as entered in Sanity. Sponsored content is "תוכן שיווקי" in Hebrew. Outlet names: Haaretz / הארץ, TheMarker (Latin letters on both versions), Walla / וואלה.
 
 **Topics:**
 1. Health and medicine
@@ -138,3 +139,17 @@ Rules:
 - Links say where they go. Avoid opening new tabs; if one is needed, say so in the link text.
 - Respect `prefers-reduced-motion`. Text must stay usable when zoomed to 200%.
 - Before launch, test both versions with the keyboard alone and with VoiceOver in Hebrew and English. Any automated checker (for example axe) is a new dependency and goes through the dependency rule in section 8.
+
+## 11. Technical decisions
+
+- **Package manager:** npm.
+- **Styling:** CSS Modules plus CSS custom properties. No CSS framework. Logical properties only (`inline`/`block`, `start`/`end`).
+- **Languages and domains:** no i18n library. Locales are `he` and `en`, under `app/[locale]/`. `proxy.ts` maps the domain to the locale on the Vercel production deployment (clean URLs, no prefix); everywhere else URLs carry a `/he` or `/en` prefix. Build every internal link with `localeHref()` and cross-language links with `localeBase()` from `lib/i18n/config.ts`.
+- **UI strings:** typed per locale in `lib/i18n/strings.ts`.
+- **Slugs:** each piece has a required Latin slug that Yaniv types; the Studio pre-fills a suggestion from the outlet and date (for example `themarker-2025-03`).
+- **Unlisted pieces:** left out of listings and the sitemap, and marked `noindex`.
+- **Sanity:** project `yfehih9m`, in Yaniv's own Sanity organization. Two private datasets: `production` (real content only) and `development` (SAMPLE content from `studio/seed/samples.ts`; never seed production). The Studio is its own package in `studio/`; types are generated into `sanity.types.ts` with `npm run typegen` in `studio/`.
+- **Reading content:** `lib/sanity/client.ts` with `@sanity/client` (server only) and a read token with the `viewer-published` role, so drafts never reach the site. Every read is a `"use cache"` function tagged `sanity`. Next.js keeps those cached results across builds, so new content needs `revalidateTag("sanity")` (the publish webhook), not just a redeploy. Locally, `rm -rf .next` forces fresh content.
+- **Print scans:** an image scan opens in `components/PrintViewer.tsx`, a native modal `<dialog>` (focus stays inside, Escape closes, focus returns to the opener). PDFs open in the browser's own PDF viewer via a plain link. `printFile` is a file field, so scans load at full size with no resizing.
+- **Site settings:** Yaniv's name in both languages, tagline, bio, location, portrait and contact links live in the `siteSettings` document in Sanity, not in code. The header name and page titles come from it too; the build fails if the name or email is missing. Empty tagline, bio or location show "TO BE PROVIDED".
+- **Privacy policy:** `/privacy`, linked from the footer. Its text is typed per locale in `lib/i18n/strings.ts`; update it whenever hosting, the CDN or tracking changes.

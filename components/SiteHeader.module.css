@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding-block: 1rem;
+  padding-inline: 1.5rem;
+}
+
+.name {
+  font-weight: 600;
+  margin-inline-end: auto;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

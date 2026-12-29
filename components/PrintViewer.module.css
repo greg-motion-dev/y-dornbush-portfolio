@@ -1,0 +1,24 @@
+/* Structure only; the visual design comes in step 7. */
+
+.dialog {
+  max-inline-size: min(60rem, 95vw);
+  max-block-size: 95vh;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.close {
+  display: block;
+  margin-inline-start: auto;
+}
+
+.scan {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-start: 1rem;
+}

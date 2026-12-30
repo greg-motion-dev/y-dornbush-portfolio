@@ -23,8 +23,8 @@ if (!process.env.SANITY_API_READ_TOKEN) {
   throw new Error("SANITY_API_READ_TOKEN is missing: the Sanity datasets are private. See README.");
 }
 
-// Each read is cached and tagged "sanity".
-// shortcut: content refreshes hourly; step 6 adds a publish webhook that calls revalidateTag("sanity").
+// Each read is cached and tagged "sanity". Publishing in Sanity calls /api/revalidate,
+// which expires the tag; the hourly refresh is only the fallback if the webhook fails.
 
 export async function getWorkPieces() {
   "use cache";

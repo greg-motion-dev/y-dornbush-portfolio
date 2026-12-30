@@ -3,12 +3,20 @@ import { Suspense } from "react";
 import { WorkList, WorkView } from "@/components/WorkList";
 import { getLocale } from "@/lib/i18n/current";
 import { getUiStrings } from "@/lib/i18n/strings";
-import { getFilters, getWorkPieces } from "@/lib/sanity/client";
+import { pageMetadata } from "@/lib/seo";
+import { getFilters, getSiteSettings, getWorkPieces } from "@/lib/sanity/client";
 import { toCard, toFilterOptions } from "@/lib/work";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = getUiStrings(await getLocale());
-  return { title: t.nav.work };
+  const locale = await getLocale();
+  const t = getUiStrings(locale);
+  const settings = await getSiteSettings();
+  return pageMetadata({
+    locale,
+    path: "/work",
+    siteName: locale === "he" ? settings.nameHe : settings.nameEn,
+    title: t.nav.work,
+  });
 }
 
 export default async function WorkPage() {

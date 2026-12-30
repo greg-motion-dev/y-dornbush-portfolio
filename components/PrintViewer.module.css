@@ -1,17 +1,22 @@
-/* Structure only; the visual design comes in step 7. */
-
 .dialog {
-  max-inline-size: min(60rem, 95vw);
+  inline-size: min(60rem, 95vw);
+  max-inline-size: none;
   max-block-size: 95vh;
-  padding: 1rem;
+  padding: var(--space-m);
   overflow: auto;
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 0.7);
+  background: var(--color-scrim);
 }
 
+/* Stays reachable while a tall page scrolls. */
 .close {
+  position: sticky;
+  inset-block-start: 0;
   display: block;
   margin-inline-start: auto;
 }
@@ -20,5 +25,5 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
-  margin-block-start: 1rem;
+  margin-block-start: var(--space-m);
 }

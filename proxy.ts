@@ -56,7 +56,7 @@ function withPrefix(locale: Locale, pathname: string): string {
 }
 
 export const config = {
-  // Skip API routes, Next.js internals and files with an extension
-  // (favicon.ico, robots.txt, images).
-  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)"],
+  // Skip API routes, Next.js internals and files with an extension (favicon.ico,
+  // images), except robots.txt, sitemap.xml and og.png, which differ per language.
+  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)", "/robots.txt", "/sitemap.xml", "/og.png"],
 };

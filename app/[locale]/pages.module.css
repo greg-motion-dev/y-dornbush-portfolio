@@ -1,0 +1,168 @@
+/* Layout for the individual pages; shared pieces live with their components. */
+
+.nameplate {
+  margin-block: 0;
+  padding-block: var(--space-xs) var(--space-s);
+  border-block-end: 3px double var(--color-ink);
+  font-size: var(--text-nameplate);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-xl);
+  padding-block: var(--space-m) var(--space-xl);
+}
+
+.intro p {
+  margin: 0;
+  font-size: var(--text-l);
+  line-height: 1.4;
+}
+
+.more {
+  max-inline-size: none;
+  margin: 0;
+  padding-block-start: var(--space-l);
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.piece h1 {
+  max-inline-size: 56rem;
+  margin-block-end: var(--space-m);
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-l);
+  max-inline-size: none;
+  margin: 0;
+  padding-block: var(--space-s);
+  border-block: 1px solid var(--color-rule);
+}
+
+.meta > :first-child {
+  font-weight: 700;
+}
+
+.summary {
+  margin-block: var(--space-l) var(--space-m);
+  font-size: var(--text-l);
+  line-height: 1.5;
+}
+
+.piece button {
+  margin-block-start: var(--space-m);
+}
+
+.back {
+  margin-block-start: var(--space-xl);
+}
+
+.about {
+  display: grid;
+  gap: var(--space-l) var(--space-xl);
+}
+
+.about > * {
+  min-inline-size: 0;
+}
+
+.about p:first-child {
+  margin-block-start: 0;
+}
+
+.portrait {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  block-size: auto;
+}
+
+@media (min-width: 48rem) {
+  .about:has(.portrait) {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+
+  .portrait {
+    order: 1;
+  }
+}
+
+.facts {
+  margin-block: var(--space-xl) 0;
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.facts > div {
+  display: grid;
+  gap: 0 var(--space-l);
+  padding-block: var(--space-s);
+  border-block-start: 1px solid var(--color-rule);
+}
+
+@media (min-width: 48rem) {
+  .facts > div {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+  }
+}
+
+.facts dt {
+  color: var(--color-muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The address is the point of the page, so it is set as its headline. */
+.email {
+  max-inline-size: none;
+  margin-block: 0 var(--space-xl);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 3vw, 3rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.privacy h2 {
+  margin-block-start: var(--space-xl);
+}
+
+.privacy p {
+  margin-block: var(--space-xs) 0;
+}
+
+.footer {
+  inline-size: 100%;
+  max-inline-size: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-l) var(--gutter);
+  font-size: var(--text-s);
+}

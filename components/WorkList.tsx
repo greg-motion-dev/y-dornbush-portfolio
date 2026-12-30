@@ -115,22 +115,24 @@ function FilterGroup({
   return (
     <fieldset className={styles.group}>
       <legend>{legend}</legend>
-      <label>
-        <input type="radio" name={name} checked={active === null} onChange={() => onSelect(null)} />
-        {allLabel}
-      </label>
-      {options.map((option) => (
-        <label key={option.slug}>
-          <input
-            type="radio"
-            name={name}
-            value={option.slug}
-            checked={active === option.slug}
-            onChange={() => onSelect(option.slug)}
-          />
-          {option.name}
+      <div className={styles.options}>
+        <label>
+          <input type="radio" name={name} checked={active === null} onChange={() => onSelect(null)} />
+          {allLabel}
         </label>
-      ))}
+        {options.map((option) => (
+          <label key={option.slug}>
+            <input
+              type="radio"
+              name={name}
+              value={option.slug}
+              checked={active === option.slug}
+              onChange={() => onSelect(option.slug)}
+            />
+            {option.name}
+          </label>
+        ))}
+      </div>
     </fieldset>
   );
 }

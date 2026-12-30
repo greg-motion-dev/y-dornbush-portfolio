@@ -7,7 +7,7 @@ A bilingual portfolio for Yaniv Dornbush, a freelance journalist and content wri
 
 One site, two languages. Content is entered once in Sanity and shown on both domains.
 
-**Status:** in development. Domain routing, the Sanity Studio, the Work and piece pages with filters, the print-scan viewer, and the Home, About, Contact and privacy pages are in place; search-engine setup and the publish webhook come next.
+**Status:** in development. Domain routing, the Sanity Studio, the Work and piece pages with filters, the print-scan viewer, the Home, About, Contact and privacy pages, search-engine setup, the publish webhook and the visual design are in place; deployment comes next.
 
 ## Running it locally
 
@@ -19,7 +19,7 @@ npm run dev
 
 Open http://localhost:3002/en or http://localhost:3002/he. Locally, URLs carry a `/en` or `/he` prefix; in production each language has its own domain.
 
-Before committing: `npm run typecheck` and `npm run lint`.
+Before committing: `npm run typecheck`, `npm run lint`, and the self-checks `node lib/safe-url.test.mjs` and `node lib/webhook-signature.test.mjs`.
 
 ### Sanity Studio
 
